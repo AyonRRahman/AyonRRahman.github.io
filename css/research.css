@@ -1,0 +1,175 @@
+/* Research page styles */
+
+.page-intro {
+    padding: 45px 0 25px;
+}
+
+.page-intro h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    margin: 0 0 18px;
+}
+
+.page-intro p {
+    margin-bottom: 12px;
+}
+
+.research-section {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 32px;
+}
+
+.research-section h2 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin: 0 0 25px;
+}
+
+.research-entry {
+    margin-bottom: 30px;
+}
+
+.research-entry:last-child {
+    margin-bottom: 0;
+}
+
+.research-entry h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 6px;
+}
+
+.research-entry p {
+    margin: 0 0 10px;
+}
+
+.research-meta {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px !important;
+}
+
+.research-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+.research-links i {
+    margin-right: 4px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.scholar-link {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.publication-year {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 16px;
+}
+
+.publication-year:first-child {
+    margin-top: 0;
+}
+
+.publication {
+    padding: 0 0 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.publication:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.publication h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 0 6px;
+}
+
+.publication h3 a {
+    color: var(--text);
+}
+
+.publication h3 a:hover {
+    color: var(--accent);
+}
+
+.publication .authors {
+    font-size: 14px;
+    margin: 0 0 5px;
+    line-height: 1.7;
+}
+
+.publication .authors strong {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.publication .venue {
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+    margin: 0 0 8px;
+}
+
+.publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.publication-links i {
+    margin-right: 4px;
+}
+
+.publication-status {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .page-intro {
+        padding-top: 30px;
+    }
+
+    .page-intro h1 {
+        font-size: 30px;
+    }
+
+    .research-section h2 {
+        font-size: 23px;
+    }
+
+    .research-entry h3 {
+        font-size: 17px;
+    }
+}

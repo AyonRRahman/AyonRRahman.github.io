@@ -1,0 +1,166 @@
+/* Home page styles */
+
+.profile-section {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 45px;
+    align-items: start;
+    padding: 50px 0 35px;
+}
+
+.profile-sidebar {
+    text-align: center;
+}
+
+.profile-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.email {
+    font-size: 12px;
+    margin: 14px 0;
+    overflow-wrap: anywhere;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-top: 18px;
+}
+
+.social-links a {
+    font-size: 21px;
+    color: var(--text);
+    transition: color 0.2s;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.introduction h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    margin: 0 0 8px;
+}
+
+.position {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.department {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.research-interests {
+    padding-left: 22px;
+    margin: 0 0 18px;
+}
+
+.research-interests li {
+    padding-left: 3px;
+    margin-bottom: 3px;
+}
+
+.opportunity {
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+.about-section {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 40px;
+}
+
+.about-section h2 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin: 0 0 25px;
+}
+
+.about-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.about-column h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 18px;
+}
+
+.entry {
+    margin-bottom: 23px;
+}
+
+.entry:last-child {
+    margin-bottom: 0;
+}
+
+.entry h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.entry p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.entry .date {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.entry .achievement {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+@media (max-width: 950px) {
+    .profile-section {
+        grid-template-columns: 190px 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 700px) {
+    .profile-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-top: 30px;
+    }
+
+    .profile-photo {
+        width: 180px;
+        margin: 0 auto;
+    }
+
+    .introduction h1 {
+        font-size: 30px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}

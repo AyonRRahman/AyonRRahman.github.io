@@ -1,0 +1,100 @@
+/* Projects page styles */
+
+.page-intro {
+    padding: 45px 0 25px;
+}
+
+.page-intro h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    margin: 0 0 18px;
+}
+
+.page-intro p {
+    margin-bottom: 12px;
+}
+
+.project-entry {
+    display: flex;
+    gap: 26px;
+    align-items: flex-start;
+    border-top: 1px solid var(--border);
+    padding: 26px 0;
+}
+
+.project-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.project-entry h2 {
+    font-size: 19px;
+    color: var(--accent);
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+
+.project-summary {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.project-details {
+    margin-bottom: 12px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.project-tags span {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 2px 9px;
+    border-radius: 4px;
+}
+
+.project-image {
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.project-date {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.project-status {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .page-intro {
+        padding-top: 30px;
+    }
+
+    .page-intro h1 {
+        font-size: 30px;
+    }
+
+    .project-entry {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

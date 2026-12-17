@@ -1,134 +1,10 @@
-/* =========================================
-   1. GLOBAL STYLES
-========================================= */
+/* Course page styles */
 
-:root {
-    color-scheme: light;
+@import url("../css/common.css");
 
-    --background: #ffffff;
-    --text: #243247;
-    --muted: #64748b;
-    --accent: #215ba0;
-    --border: #e2e8f0;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.8;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-a {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-a:focus-visible,
 button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
-}
-
-h1, h2, h3, h4 {
-    line-height: 1.4;
-}
-
-p {
-    margin: 0 0 15px;
-}
-
-.container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 28px;
-}
-
-
-/* =========================================
-   2. NAVIGATION BAR
-========================================= */
-
-header {
-    border-bottom: 1px solid var(--border);
-    background: #ffffff;
-}
-
-nav {
-    min-height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 15px 0;
-}
-
-.brand {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-.brand:hover {
-    text-decoration: none;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 23px;
-}
-
-.nav-links a {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-.nav-links a.active {
-    font-weight: 600;
-}
-
-.nav-links .cv-link {
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: 5px;
-    padding: 4px 13px;
-}
-
-.nav-links .cv-link:hover {
-    background: #f1f5f9;
-}
-
-
-/* =========================================
-   3. COURSE INTRODUCTION
-========================================= */
-
-main {
-    flex: 1;
 }
 
 .page-intro {
@@ -159,11 +35,6 @@ main {
     margin-bottom: 18px;
 }
 
-
-/* =========================================
-   4. COURSE RESOURCES
-========================================= */
-
 .resources-section {
     border-top: 1px solid var(--border);
     padding: 28px 0 40px;
@@ -175,11 +46,6 @@ main {
     letter-spacing: -0.5px;
     margin: 0 0 20px;
 }
-
-
-/* =========================================
-   5. RESOURCE FILTERS
-========================================= */
 
 .filter-bar {
     display: flex;
@@ -212,11 +78,6 @@ main {
     border-color: var(--accent);
     color: #ffffff;
 }
-
-
-/* =========================================
-   6. RESOURCE ENTRIES
-========================================= */
 
 .resource {
     padding: 0 0 20px;
@@ -264,50 +125,7 @@ main {
     padding: 15px 0;
 }
 
-
-/* =========================================
-   7. FOOTER
-========================================= */
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 20px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-
-/* =========================================
-   8. RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 950px) {
-
-    .nav-links {
-        gap: 15px;
-    }
-
-    .nav-links a {
-        font-size: 13px;
-    }
-
-}
-
 @media (max-width: 700px) {
-
-    .container {
-        padding: 0 20px;
-    }
-
-    nav {
-        gap: 12px;
-    }
-
-    .nav-links {
-        gap: 12px;
-    }
-
     .page-intro {
         padding-top: 25px;
     }
@@ -331,5 +149,4 @@ footer {
     .filter-bar button {
         padding: 6px 12px;
     }
-
 }
