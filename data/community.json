@@ -1,0 +1,34 @@
+
+[
+    {
+        "category": "Academic Service",
+        "activities": [
+            {
+                "title": "Conference Reviewer",
+                "organization": "International Conference on Data Science, AI and Applications (ICDSAIA)",
+                "date": "2025"
+            }
+        ]
+    },
+    {
+        "category": "Lectures & Professional Training",
+        "activities": [
+            {
+                "title": "Lecture on Computer Components",
+                "organization": "Bangladesh–Japan ICT Engineers’ Training Program (B-JET) — ITEE Training",
+                "date": "April 2026",
+                "description": "Delivered a technical lecture on computer components as part of the Information Technology Engineers Examination (ITEE) training. B-JET is an initiative originally established by the Bangladesh Computer Council (BCC) and the Japan International Cooperation Agency (JICA) to develop the technical and professional competencies of Bangladeshi ICT engineers for career opportunities in Japan.",
+                "links": [
+                    {
+                        "label": "B-JET Program",
+                        "url": "https://cpc.northsouth.edu/cpc-program/1"
+                    },
+                    {
+                        "label": "ITEE",
+                        "url": "https://bditec.gov.bd/"
+                    }
+                ]
+            }
+        ]
+    }
+]

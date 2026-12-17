@@ -1,0 +1,126 @@
+
+/* =========================================
+   Community Services Page
+   ========================================= */
+
+.page-intro {
+    padding: 45px 0 25px;
+}
+
+.page-intro h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    margin: 0 0 18px;
+}
+
+.page-intro p {
+    margin-bottom: 12px;
+}
+
+/* Community sections */
+
+.community-section {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 32px;
+}
+
+.community-section h2 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin: 0 0 25px;
+}
+
+/* Individual activities */
+
+.community-entry {
+    margin-bottom: 28px;
+}
+
+.community-entry:last-child {
+    margin-bottom: 0;
+}
+
+.community-entry h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 6px;
+}
+
+.community-organization {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0 0 4px;
+}
+
+.community-date {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 12px;
+}
+
+.community-description {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+/* External links */
+
+.community-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+.community-links i {
+    margin-right: 4px;
+}
+
+/* Optional activity photographs */
+
+.community-image {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    border-radius: 6px;
+    margin-top: 16px;
+}
+
+/* Loading and error messages */
+
+.community-status {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .page-intro {
+        padding-top: 30px;
+    }
+
+    .page-intro h1 {
+        font-size: 30px;
+    }
+
+    .community-section h2 {
+        font-size: 23px;
+    }
+
+    .community-entry h3 {
+        font-size: 17px;
+    }
+
+    .community-links {
+        gap: 12px;
+    }
+}
