@@ -1,4 +1,11 @@
 [
+    {
+    "title": "Real-time cabbage detection, counting and accurate mapping into geo location from drone video footage for precision agriculture.",
+    "desc": "Detecting Cabbage from drone footage and track and map them in world map for precision farming.",
+    "tags": ["Precision Farming", "Computer Vision", "YOLO"],
+    "details": "From readily available DJI drone footage, the model detects and counts cabbage present in a field. It also maps the cabbages into world map coordinates.",
+    "github": "https://github.com/AyonRRahman/Cabbage"
+  },
   {
     "title": "Visual SLAM for Underwater Robots",
     "desc": "Visual and visual-inertial SLAM using ORB-SLAM3.",
@@ -27,14 +34,7 @@
     "desc": "CNN-based solar panel defect detection.",
     "tags": ["Deep Learning", "Computer Vision", "Transfer Learning"],
     "details": "Transfer Learning and Ensemble technique used to train multiple CNN models for detecting micro cracks in solar PV panels from Electro-luminescence images."
-  },
-
-  {
-    "title": "Real-time cabbage detection, counting and accurate mapping into geo location from drone video footage for precision agriculture.",
-    "desc": "Detecting Cabbage from drone footage and track and map them in world map for precision farming.",
-    "tags": ["Precision Farming", "Computer Vision", "YOLO"],
-    "details": "From readily available DJI drone footage, the model detects and counts cabbage present in a field. It also maps the cabbages into world map coordinates.",
-    "github": "https://github.com/AyonRRahman/Cabbage"
   }
+
 
 ]

@@ -1,34 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>EEE241: Electrical Circuit 2</title>
 
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Course-specific CSS -->
-  <link rel="stylesheet" href="style.css">
+    <title>EEE 241 | Md Raqibur Rahman</title>
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Course-specific CSS -->
+    <link rel="stylesheet" href="./style.css">
+
 </head>
+
 <body>
 
-  <div class="course-container">
-    <h1 id="course-title">Loading...</h1>
+    <!-- =====================================
+         NAVIGATION BAR
+    ====================================== -->
 
-    <div class="filter-bar">
-      <button onclick="filterItems('all')">All</button>
-      <button onclick="filterItems('lecture')">Lectures</button>
-      <button onclick="filterItems('exam')">Exams</button>
-      <button onclick="filterItems('assignment')">Assignments</button>
-    </div>
+    <header>
 
-    <div id="resource-list"></div>
-  </div>
+        <div class="container">
 
-  <script>
-    const JSON_FILE = "EEE241.json";
-  </script>
+            <nav aria-label="Main navigation">
 
-  <script src="script.js"></script>
+                <a href="../index.html" class="brand">
+                    Md Raqibur Rahman
+                </a>
+
+                <div class="nav-links">
+
+                    <a href="../index.html">
+                        Home
+                    </a>
+
+                    <a href="../research.html">
+                        Research
+                    </a>
+
+                    <a href="../projects.html">
+                        Projects
+                    </a>
+
+                    <a href="../teaching.html" class="active">
+                        Teaching
+                    </a>
+
+                    <a class="cv-link"
+                        href="../data/CV_Md_Raqibur_Rahman.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <i class="fa-regular fa-file-pdf"
+                            aria-hidden="true"></i>
+                        CV
+
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- =====================================
+             COURSE INTRODUCTION
+        ====================================== -->
+
+        <section class="page-intro">
+
+            <a href="../teaching.html" class="back-link">
+
+                <i class="fa-solid fa-arrow-left"
+                    aria-hidden="true"></i>
+
+                Back to Teaching
+
+            </a>
+
+            <h1 id="course-title">
+                EEE241: Electrical Circuit 2
+            </h1>
+
+            <p class="course-meta">
+                North South University · Course Materials
+            </p>
+
+            <p>
+                Lecture materials, assignments and other
+                learning resources for this course.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             COURSE RESOURCES
+        ====================================== -->
+
+        <section class="resources-section">
+
+            <h2>Course Resources</h2>
+
+            <!-- Resource filters -->
+
+            <div class="filter-bar"
+                role="group"
+                aria-label="Filter course resources">
+
+                <button type="button"
+                    class="active"
+                    data-filter="all"
+                    aria-pressed="true">
+                    All
+                </button>
+
+                <button type="button"
+                    data-filter="lecture"
+                    aria-pressed="false">
+                    Lectures
+                </button>
+
+                <button type="button"
+                    data-filter="exam"
+                    aria-pressed="false">
+                    Exams
+                </button>
+
+                <button type="button"
+                    data-filter="assignment"
+                    aria-pressed="false">
+                    Assignments
+                </button>
+
+            </div>
+
+
+            <!-- Resources loaded from JSON -->
+
+            <div id="resource-list" aria-live="polite">
+
+                <p class="resource-status">
+                    Loading course materials...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        &copy; 2026 Md Raqibur Rahman
+
+    </footer>
+
+
+    <!-- Course configuration -->
+
+    <script>
+        const JSON_FILE = "./EEE241.json";
+    </script>
+
+    <script src="./script.js"></script>
+
 </body>
+
 </html>

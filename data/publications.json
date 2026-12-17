@@ -19,5 +19,12 @@
     "title": "Prediction of Chronic Kidney Disease Using Machine Learning",
     "venue": "IEEE Conference",
     "link": "https://ieeexplore.ieee.org/abstract/document/9642638"
+  },
+  {
+    "authors": "Safwan Ul Islam; Miwan Sariana Saqib; Md Raqibur Rahman; Riasat Khan",
+    "year": 2026,
+    "title": "Fetal Ultrasound Monitoring Using MedSegDiff-V2–DUCKNet Ensemble Segmentation and Explainable Head Circumference Estimation",
+    "venue": "IEEE Access",
+    "link": "https://ieeexplore.ieee.org/document/11606371"
   }
 ]

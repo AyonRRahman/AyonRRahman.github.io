@@ -1,69 +1,676 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Research</title>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Research | Md Raqibur Rahman</title>
+
+    <meta name="description"
+        content="Research and publications of Md Raqibur Rahman
+        in robotics, computer vision, event-based vision,
+        and self-supervised learning.">
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        /* =========================================
+           1. GLOBAL STYLES
+        ========================================= */
+
+        :root {
+            color-scheme: light;
+
+            --background: #ffffff;
+            --text: #243247;
+            --muted: #64748b;
+            --accent: #215ba0;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.4;
+        }
+
+        p {
+            margin: 0 0 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+
+        /* =========================================
+           2. NAVIGATION BAR
+        ========================================= */
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px 0;
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 23px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links a.active {
+            font-weight: 600;
+        }
+
+        .nav-links .cv-link {
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 5px;
+            padding: 4px 13px;
+        }
+
+        .nav-links .cv-link:hover {
+            background: #f1f5f9;
+        }
+
+
+        /* =========================================
+           3. PAGE INTRODUCTION
+        ========================================= */
+
+        main {
+            flex: 1;
+        }
+
+        .page-intro {
+            padding: 45px 0 25px;
+        }
+
+        .page-intro h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -1.2px;
+            margin: 0 0 18px;
+        }
+
+        .page-intro p {
+            margin-bottom: 12px;
+        }
+
+
+        /* =========================================
+           4. SECTION STYLES
+        ========================================= */
+
+        .research-section {
+            border-top: 1px solid var(--border);
+            padding: 28px 0 32px;
+        }
+
+        .research-section h2 {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin: 0 0 25px;
+        }
+
+        .research-entry {
+            margin-bottom: 30px;
+        }
+
+        .research-entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .research-entry h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 0 0 6px;
+        }
+
+        .research-entry p {
+            margin: 0 0 10px;
+        }
+
+        .research-meta {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 10px !important;
+        }
+
+        .research-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .research-links i {
+            margin-right: 4px;
+        }
+
+
+        /* =========================================
+           5. PUBLICATIONS
+        ========================================= */
+
+        /* =========================================
+   5. PUBLICATIONS
+========================================= */
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+        margin: 0;
+    }
+
+    .scholar-link {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .publication-year {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--accent);
+        margin: 28px 0 16px;
+    }
+
+    .publication-year:first-child {
+        margin-top: 0;
+    }
+
+    .publication {
+        padding: 0 0 18px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .publication:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+    .publication h3 {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin: 0 0 6px;
+    }
+
+    .publication h3 a {
+        color: var(--text);
+    }
+
+    .publication h3 a:hover {
+        color: var(--accent);
+    }
+
+    .publication .authors {
+        font-size: 14px;
+        margin: 0 0 5px;
+        line-height: 1.7;
+    }
+
+    .publication .authors strong {
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    .publication .venue {
+        color: var(--muted);
+        font-size: 13px;
+        font-style: italic;
+        margin: 0 0 8px;
+    }
+
+    .publication-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .publication-links i {
+        margin-right: 4px;
+    }
+
+    .publication-status {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+
+        /* =========================================
+           6. FOOTER
+        ========================================= */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           7. RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                padding: 0 20px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .page-intro {
+                padding-top: 30px;
+            }
+
+            .page-intro h1 {
+                font-size: 30px;
+            }
+
+            .research-section h2 {
+                font-size: 23px;
+            }
+
+            .research-entry h3 {
+                font-size: 17px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-<!-- NAVBAR -->
-<nav>
-  <div><a href="index.html"><b>Md Raqibur Rahman</b></a></div>
+    <!-- =========================================
+         NAVIGATION BAR
+    ========================================= -->
 
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="projects.html">Projects</a>
-    <a href="research.html">Research</a>
-    <a href="teaching.html">Teaching</a>
-    <a href="news.html">News & Updates</a>  
-    <a href="https://docs.google.com/document/d/1fiKZjFvmXjajfK5U6OV47PbPvWTsFLaEqUlekurg4SQ/export?format=pdf" target="_blank" class="cv-btn">
-      📄 CV
-    </a>
-    <span class="toggle-btn" onclick="toggleMode()">🌙 Dark / ☀️ Light</span>
-  </div>
-</nav>
+    <header>
+
+        <div class="container">
+
+            <nav aria-label="Main navigation">
+
+                <a href="index.html" class="brand">
+                    Md Raqibur Rahman
+                </a>
+
+                <div class="nav-links">
+
+                    <a href="index.html">
+                        Home
+                    </a>
+
+                    <a href="research.html"
+                        class="active"
+                        aria-current="page">
+                        Research
+                    </a>
+
+                    <a href="projects.html">
+                        Projects
+                    </a>
+
+                    <a href="teaching.html">
+                        Teaching
+                    </a>
+
+                    <a class="cv-link"
+                        href="./data/CV_Md_Raqibur_Rahman.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <i class="fa-regular fa-file-pdf"
+                            aria-hidden="true"></i>
+                        CV
+
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
 
 
-<div class="section fade">
+    <main class="container">
 
-  <h1>Research</h1>
 
-  <!-- RESEARCH VISION -->
-  <h2>Research Vision</h2>
-  <div class="card fade">
-    My research focuses on building intelligent perception systems that can operate 
-    in real-world environments. I am particularly interested in combining deep learning 
-    with robotics to enable robust scene understanding, localization, and decision-making 
-    under challenging conditions such as underwater and industrial environments.
-  </div>
+        <!-- =====================================
+             RESEARCH OVERVIEW
+        ====================================== -->
 
-  <!-- CURRENT WORK -->
-  <h2>Current Work</h2>
-  <div id="current-work" class="grid"></div>
+        <section class="page-intro">
 
-  <!-- PUBLICATIONS -->
-  <h2>Publications</h2>
-  <div id="publications" class="grid-vertical"></div>
+            <h1>Research</h1>
 
-  <!-- FUTURE DIRECTIONS -->
-  <h2>Future Research Directions</h2>
-  <div class="card fade">
-    I aim to explore scalable multimodal AI systems, self-supervised learning for robotics,
-    and real-time perception for autonomous systems. My long-term goal is to develop 
-    generalizable AI systems that can adapt to unseen environments with minimal supervision.
-  </div>
+            <p>
+                My research lies at the intersection of robotics,
+                computer vision, and machine learning, with a
+                particular focus on developing robust perception
+                systems for autonomous robots operating in
+                challenging environments.
+            </p>
 
-</div>
+            <p>
+                I am particularly interested in self-supervised
+                learning, event-based vision, depth and ego-motion
+                estimation, and simultaneous localization and
+                mapping (SLAM). My broader research goal is to
+                develop learning-based perception systems that
+                can operate reliably with limited supervision
+                and under challenging sensing conditions.
+            </p>
 
-<footer>
-  © 2026 Md Raqibur Rahman
-</footer>
+        </section>
+
+
+        <!-- =====================================
+             ONGOING RESEARCH
+        ====================================== -->
+
+        <section class="research-section"
+            id="ongoing-research">
+
+            <h2>Ongoing Research</h2>
+
+
+            <!-- Event-based Vision -->
+
+            <article class="research-entry">
+
+                <h3>
+                    Self-supervised Representation Learning
+                    for Event-based Vision
+                </h3>
+
+                <p class="research-meta">
+                    2026 – Present
+                </p>
+
+                <p>
+                    Event cameras offer high temporal resolution,
+                    high dynamic range, and low motion blur,
+                    making them particularly attractive for
+                    robotic perception in challenging environments.
+                    However, learning effective representations
+                    from asynchronous event streams remains
+                    a significant challenge.
+                </p>
+
+                <p>
+                    My current research investigates self-supervised
+                    learning strategies for event-camera encoders,
+                    with the objective of improving representation
+                    quality and label efficiency for downstream
+                    perception tasks, including depth estimation
+                    and ego-motion estimation.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- =====================================
+             PREVIOUS RESEARCH
+        ====================================== -->
+
+        <section class="research-section"
+            id="previous-research">
+
+            <h2>Previous Research</h2>
+
+
+            <!-- Master's Thesis -->
+
+            <article class="research-entry">
+
+                <h3>
+                    Self-supervised Scale-consistent Depth and
+                    Ego-motion Estimation for Underwater Robots
+                </h3>
+
+                <p class="research-meta">
+                    Master's Thesis | 2024
+                </p>
+
+                <p>
+                    Norwegian University of Science and Technology
+                    (NTNU) and Université de Toulon
+                </p>
+
+                <p>
+                    Underwater robotic perception presents unique
+                    challenges due to light attenuation, scattering,
+                    limited visibility, and the difficulty of
+                    obtaining reliable ground-truth measurements.
+                </p>
+
+                <p>
+                    My master's thesis investigated self-supervised
+                    learning approaches for jointly estimating
+                    monocular depth and camera ego-motion, with
+                    an emphasis on maintaining scale consistency
+                    for underwater robotic navigation.
+                </p>
+
+                <!--
+                Add the thesis PDF link here when available.
+
+                <div class="research-links">
+
+                    <a href="./data/Masters_Thesis.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <i class="fa-regular fa-file-pdf"></i>
+                        Thesis
+
+                    </a>
+
+                </div>
+                -->
+
+            </article>
+
+
+            <!-- Underwater SLAM -->
+
+            <article class="research-entry">
+
+                <h3>
+                    Visual SLAM for Underwater Robots
+                </h3>
+
+                <p>
+                    Investigating visual localization and mapping
+                    in underwater environments using ORB-SLAM3,
+                    with an emphasis on the challenges associated
+                    with underwater imagery and reliable camera
+                    pose estimation.
+                </p>
+
+                <div class="research-links">
+
+                    <a href="projects.html">
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"
+                            aria-hidden="true"></i>
+                        Related Projects
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =====================================
+     PUBLICATIONS
+====================================== -->
+
+      <section class="research-section" id="publications">
+
+          <div class="section-heading">
+
+              <h2>Publications</h2>
+
+              <a class="scholar-link"
+                  href="https://scholar.google.com/citations?user=MWtkEGsAAAAJ&amp;hl=en"
+                  target="_blank"
+                  rel="noopener noreferrer">
+
+                  <i class="fa-solid fa-graduation-cap"
+                      aria-hidden="true"></i>
+                  Google Scholar
+
+              </a>
+
+          </div>
+
+          <!-- Publications will be loaded from JSON -->
+
+          <div id="publications-container" aria-live="polite">
+              <p class="publication-status">
+                  Loading publications...
+              </p>
+          </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+        &copy; 2026 Md Raqibur Rahman
+
+    </footer>
+<script src="./publications.js"></script>
 
 </body>
+
 </html>

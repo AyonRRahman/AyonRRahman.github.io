@@ -1,46 +1,424 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-  <title>Teaching</title>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="style.css">  <!-- Main CSS -->
-  <link rel="stylesheet" href="/css/teaching.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <script defer src="script.js"></script>   <!-- Main JS -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+    <title>Teaching | Md Raqibur Rahman</title>
+
+    <meta name="description"
+        content="Courses and teaching resources by Md Raqibur Rahman,
+        Lecturer at North South University.">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script defer src="./js/teaching.js"></script>
+
+    <style>
+
+        /* =========================================
+           1. GLOBAL STYLES
+        ========================================= */
+
+        :root {
+            color-scheme: light;
+
+            --background: #ffffff;
+            --text: #243247;
+            --muted: #64748b;
+            --accent: #215ba0;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.4;
+        }
+
+        p {
+            margin: 0 0 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+
+        /* =========================================
+           2. NAVIGATION BAR
+        ========================================= */
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px 0;
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 23px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links a.active {
+            font-weight: 600;
+        }
+
+        .nav-links .cv-link {
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 5px;
+            padding: 4px 13px;
+        }
+
+        .nav-links .cv-link:hover {
+            background: #f1f5f9;
+        }
+
+
+        /* =========================================
+           3. PAGE INTRODUCTION
+        ========================================= */
+
+        main {
+            flex: 1;
+        }
+
+        .page-intro {
+            padding: 45px 0 25px;
+        }
+
+        .page-intro h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -1.2px;
+            margin: 0 0 18px;
+        }
+
+        .page-intro p {
+            margin-bottom: 12px;
+        }
+
+
+        /* =========================================
+           4. COURSES SECTION
+        ========================================= */
+
+        .courses-section {
+            border-top: 1px solid var(--border);
+            padding: 28px 0 40px;
+        }
+
+        .courses-section > h2 {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin: 0 0 25px;
+        }
+
+        .course-entry {
+            padding: 0 0 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .course-entry:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .course-entry h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 0 0 8px;
+        }
+
+        .course-description {
+            font-size: 15px;
+            margin: 0 0 12px;
+        }
+
+        .course-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .course-links i {
+            margin-right: 4px;
+        }
+
+        .materials-link {
+            font-weight: 600;
+        }
+
+        .course-status {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           5. FOOTER
+        ========================================= */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           6. RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                padding: 0 20px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .page-intro {
+                padding-top: 30px;
+            }
+
+            .page-intro h1 {
+                font-size: 30px;
+            }
+
+            .courses-section > h2 {
+                font-size: 23px;
+            }
+
+            .course-entry h3 {
+                font-size: 17px;
+            }
+
+            .course-links {
+                gap: 12px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav>
-  <div><a href="index.html"><b>Md Raqibur Rahman</b></a></div>
+    <!-- =========================================
+         NAVIGATION BAR
+    ========================================= -->
 
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="projects.html">Projects</a>
-    <a href="research.html">Research</a>
-    <a href="teaching.html">Teaching</a>
-    <a href="news.html">News & Updates</a>  
-    <a href="https://docs.google.com/document/d/1fiKZjFvmXjajfK5U6OV47PbPvWTsFLaEqUlekurg4SQ/export?format=pdf" target="_blank" class="cv-btn">
-      📄 CV
-    </a>
-    <span class="toggle-btn" onclick="toggleMode()">🌙 Dark / ☀️ Light</span>
-  </div>
-</nav>
+    <header>
 
-<div class="section fade">
+        <div class="container">
 
-  <h1>Courses</h1>
+            <nav aria-label="Main navigation">
 
-    <div id="courses-list" class="courses-vertical"></div>
+                <a href="index.html" class="brand">
+                    Md Raqibur Rahman
+                </a>
 
-</div>
+                <div class="nav-links">
 
-<script defer src="/js/teaching.js"></script>
+                    <a href="index.html">
+                        Home
+                    </a>
 
+                    <a href="research.html">
+                        Research
+                    </a>
+
+                    <a href="projects.html">
+                        Projects
+                    </a>
+
+                    <a href="teaching.html"
+                        class="active"
+                        aria-current="page">
+                        Teaching
+                    </a>
+
+                    <a class="cv-link"
+                        href="./data/CV_Md_Raqibur_Rahman.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <i class="fa-regular fa-file-pdf"
+                            aria-hidden="true"></i>
+                        CV
+
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- =====================================
+             TEACHING OVERVIEW
+        ====================================== -->
+
+        <section class="page-intro">
+
+            <h1>Teaching</h1>
+
+            <p>
+                I teach undergraduate courses in the Department of
+                Electrical and Computer Engineering at
+                <a href="https://www.northsouth.edu/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    North South University
+                </a>, Bangladesh.
+            </p>
+
+            <p>
+                This page provides information about the courses
+                I teach, along with links to official course
+                descriptions and available teaching materials.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             COURSES
+        ====================================== -->
+
+        <section class="courses-section">
+
+            <h2>Courses Taught</h2>
+
+            <!-- Courses will be loaded from JSON -->
+
+            <div id="courses-list" aria-live="polite">
+
+                <p class="course-status">
+                    Loading courses...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+        &copy; 2026 Md Raqibur Rahman
+
+    </footer>
 
 </body>
+
 </html>

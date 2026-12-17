@@ -1,138 +1,696 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Md Raqibur Rahman</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+    <title>Md Raqibur Rahman</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <meta name="description"
+        content="Md Raqibur Rahman, Lecturer at North South University.
+        Research interests in robotics, computer vision, event-based
+        vision and self-supervised learning.">
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        /* =========================================
+           GLOBAL STYLES
+        ========================================= */
+
+        :root {
+            color-scheme: light;
+            --background: #ffffff;
+            --text: #243247;
+            --muted: #64748b;
+            --accent: #215ba0;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.4;
+        }
+
+        p {
+            margin: 0 0 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+
+        /* =========================================
+           NAVIGATION BAR
+        ========================================= */
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px 0;
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 23px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links a.active {
+            font-weight: 600;
+        }
+
+        .nav-links .cv-link {
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 5px;
+            padding: 4px 13px;
+        }
+
+        .nav-links .cv-link:hover {
+            background: #f1f5f9;
+        }
+
+
+        /* =========================================
+           PROFILE SECTION
+        ========================================= */
+
+        main {
+            flex: 1;
+        }
+
+        .profile-section {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 45px;
+            align-items: start;
+            padding: 50px 0 35px;
+        }
+
+        .profile-sidebar {
+            text-align: center;
+        }
+
+        .profile-photo {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .email {
+            font-size: 12px;
+            margin: 14px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            margin-top: 18px;
+        }
+
+        .social-links a {
+            font-size: 21px;
+            color: var(--text);
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+
+        /* =========================================
+           INTRODUCTION
+        ========================================= */
+
+        .introduction h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -1.2px;
+            margin: 0 0 8px;
+        }
+
+        .position {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .department {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .research-interests {
+            padding-left: 22px;
+            margin: 0 0 18px;
+        }
+
+        .research-interests li {
+            padding-left: 3px;
+            margin-bottom: 3px;
+        }
+
+        .opportunity {
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+
+
+        /* =========================================
+           ABOUT ME SECTION
+        ========================================= */
+
+        .about-section {
+            border-top: 1px solid var(--border);
+            padding: 28px 0 40px;
+        }
+
+        .about-section h2 {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin: 0 0 25px;
+        }
+
+        .about-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .about-column h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 0 0 18px;
+        }
+
+        .entry {
+            margin-bottom: 23px;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 0 4px;
+        }
+
+        .entry p {
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .entry .date {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .entry .achievement {
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .profile-section {
+                grid-template-columns: 190px 1fr;
+                gap: 30px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                padding: 0 20px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .profile-section {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding-top: 30px;
+            }
+
+            .profile-photo {
+                width: 180px;
+                margin: 0 auto;
+            }
+
+            .introduction h1 {
+                font-size: 30px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-<!-- NAVBAR -->
-<nav>
-  <div><a href="index.html"><b>Md Raqibur Rahman</b></a></div>
+    <!-- =========================================
+         NAVIGATION BAR
+    ========================================= -->
 
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="projects.html">Projects</a>
-    <a href="research.html">Research</a>
-    <a href="teaching.html">Teaching</a>
-    <a href="news.html">News & Updates</a>  
-    <a href="https://docs.google.com/document/d/1fiKZjFvmXjajfK5U6OV47PbPvWTsFLaEqUlekurg4SQ/export?format=pdf" target="_blank" class="cv-btn">
-      📄 CV
-    </a>
-    <span class="toggle-btn" onclick="toggleMode()">🌙 Dark / ☀️ Light</span>
-  </div>
-</nav>
+    <header>
 
-<!-- HERO -->
-<div id="home" class="hero fade">
+        <div class="container">
 
-  <!-- LEFT COLUMN: profile pic + icons -->
-  <div class="left-column">
-    <img src="images/Profile_pic_1.jpg" alt="Md Raqibur Rahman" >
-    
-    <!-- ICON LINKS BELOW IMAGE -->
-    <div class="icon-links">
-      <a href="https://github.com/AyonRRahman" target="_blank" title="GitHub">
-        <img src="images/icons/github_icon.svg" alt="GitHub">
-      </a>
-      <a href="https://www.linkedin.com/in/md-raqibur-rahman-a52080153/" target="_blank" title="LinkedIn">
-        <img src="images/icons/linkedin_icon.svg" alt="LinkedIn">
-      </a>
-      <a href="https://scholar.google.com/citations?user=MWtkEGsAAAAJ&hl=en&authuser=1" target="_blank" title="Google Scholar">
-        <img src="images/icons/scholar_icon.svg" alt="Google Scholar">
-      </a>
-      <a href="mailto:raqibur.rahman@northsouth.edu" title="Email">
-        <img src="images/icons/email_icon.svg" alt="Email">
-      </a>
-    </div>
-  </div>
+            <nav aria-label="Main navigation">
 
-  <!-- RIGHT COLUMN: text content -->
-  <div class="hero-text">
-    <!-- <h1>Md Raqibur Rahman</h1> -->
-    <!-- <div class="tagline">Lecturer • AI • Robotics • Computer Vision</div> -->
+                <a href="index.html" class="brand">
+                    Md Raqibur Rahman
+                </a>
 
-    <div class="focus card">
-      Hello! 👋 I am <strong>Md Raqibur Rahman</strong>, seeking a <strong>PhD position</strong> in robotics, AI, or intelligent systems.<br><br>
+                <div class="nav-links">
 
-      I study <strong>intelligent systems, computer vision, and robotics</strong>, focusing on building practical tools for real-world applications. My research interests include:
-      <ul>
-        <li><strong>Real-time video analytics</strong> for industrial and high-intensity work environments, including object detection, activity monitoring, and efficiency feedback systems.</li>
-        <li><strong>Autonomous navigation and mapping algorithms</strong> for underwater and aerial robots, including Visual SLAM, visual-inertial localization, and depth/ego-motion learning.</li>
-        <li><strong>AI and machine learning applications</strong> for predictive modeling, anomaly detection, and efficiency optimization in industrial and maritime systems.</li>
-      </ul>
+                  <a href="index.html"
+                      class="active"
+                      aria-current="page">
+                      Home
+                  </a>
 
-      Currently, I am working as a <strong>Lecturer</strong> at <strong>North South University</strong> and as a <strong>Product Research Engineer</strong> at <strong>The Data Island</strong>, gaining hands-on experience in AI and robotics projects.<br><br>
+                  <a href="research.html">
+                      Research
+                  </a>
 
-      I completed my <strong>Master’s in Marine and Maritime Intelligent Robotics</strong> at <strong>NTNU</strong> and <strong>Université de Toulon</strong>, where my thesis focused on <em>self-supervised scale-consistent depth and ego-motion learning from monocular video for underwater robots</em>. My undergraduate research at <strong>Islamic University of Technology</strong> explored predictive modeling of ships’ estimated time of arrival using neural networks.<br><br>
+                  <a href="projects.html">
+                      Projects
+                  </a>
 
-      I am highly motivated, with strong academic performance and practical experience in robotics, AI, and computer vision. I am eager to contribute to cutting-edge research as a PhD student.
-    </div>
-  </div>
+                  <a href="teaching.html">
+                      Teaching
+                  </a>
 
-</div>
+                  <a class="cv-link"
+                      href="./data/CV_Md_Raqibur_Rahman.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer">
 
-<!-- ABOUT + PERSONAL -->
-<div class="section fade">
-  <h2>About Me</h2>
-  
-  <!-- <div class="section fade">
-   -->
-  
-  <!-- SINGLE-COLUMN LAYOUT -->
-  <div style="margin-top:5px; display:flex; flex-direction:column; gap:5px;">
-    
-    <!-- PROFESSIONAL EXPERIENCE CARD -->
-    <div class="card">
-      <h3>Professional Experience</h3>
-      <p><b>Lecturer</b><br>
-      North South University, Dhaka, Bangladesh (January, 2025 – Present)</p>
-      <p><b>Product Research Engineer</b><br>
-      The Data Island, Dhaka, Bangladesh (January, 2026 – Present)</p>
-      
-    </div>
+                      <i class="fa-regular fa-file-pdf"
+                          aria-hidden="true"></i>
+                      CV
 
-    <!-- EDUCATION CARD -->
-    <div class="card">
-      <h3>Education</h3>
-      <p><b>MSc in Marine and Maritime Intelligent Robotics</b><br>
-      Norwegian University of Science and Technology (NTNU), Norway (2023 – 2024) <br>
-      University of Toulon, France (2022 - 2023)
-      </p>
-      <p><b>BSc in Electrical and Electronic Engineering</b><br>
-      Islamic University of Technology (IUT), 2018–2022</p>
-    </div>
+                  </a>
 
-  <!-- </div> -->
-  </div>
-</div>
+              </div>
 
-<!-- PROJECTS -->
-<div class="section fade">
-  <h2>Featured Projects</h2>
-  <div id="projects-preview" class="grid"></div>
-  <p style="margin-top:15px;"><a href="projects.html">View all projects →</a></p>
-</div>
+            </nav>
 
-<!-- NEWS -->
-<div class="section fade">
-  <h2>Latest Updates</h2>
-  <div id="news-preview"></div>
-  <p style="margin-top:15px;"><a href="news.html">View all updates →</a></p>
-</div>
+        </div>
 
-<!-- FOOTER -->
-<footer>
-  © 2026 Md Raqibur Rahman
-</footer>
+    </header>
+
+
+    <main class="container">
+
+        <!-- =====================================
+             PROFILE AND INTRODUCTION
+        ====================================== -->
+
+        <section class="profile-section">
+
+            <!-- Photograph and Contact Links -->
+
+            <div class="profile-sidebar">
+
+                <img class="profile-photo"
+                    src="images/Profile_pic_1.jpg"
+                    alt="Md Raqibur Rahman">
+
+                
+
+                <div class="social-links">
+                    <!-- Email -->
+
+                    <a href="mailto:raqibur.rahman@northsouth.edu"
+                        title="raqibur.rahman@northsouth.edu"
+                        aria-label="Email">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </a>
+                                        <!-- GitHub -->
+
+                    <a href="https://github.com/AyonRRahman"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="GitHub"
+                        aria-label="GitHub">
+
+                        <i class="fa-brands fa-github"></i>
+
+                    </a>
+
+                    <!-- Google Scholar -->
+
+                    <a href="https://scholar.google.com/citations?user=MWtkEGsAAAAJ&amp;hl=en"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Google Scholar"
+                        aria-label="Google Scholar">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                    </a>
+
+                    <!-- LinkedIn -->
+
+                    <a href="https://www.linkedin.com/in/md-raqibur-rahman-a52080153/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="LinkedIn"
+                        aria-label="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Introduction -->
+
+            <div class="introduction">
+
+                <h1>Md Raqibur Rahman</h1>
+
+                <p class="position">
+                    Lecturer,
+                    <a href="https://www.northsouth.edu/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        North South University
+                    </a>
+                </p>
+
+                <p class="department">
+                    Department of Electrical and Computer Engineering
+                </p>
+
+                <p>
+                    Hello! I am a lecturer and researcher working at the
+                    intersection of robotics, computer vision, and
+                    machine learning. I am particularly interested in
+                    developing robust perception systems for autonomous
+                    robots operating in challenging environments.
+                </p>
+
+                <p>
+                    My research interests include:
+                </p>
+
+                <ul class="research-interests">
+
+                    <li>
+                        Robotic perception and event-based vision
+                    </li>
+
+                    <li>
+                        Self-supervised representation learning
+                    </li>
+
+                    <li>
+                        Depth and ego-motion estimation
+                    </li>
+
+                    <li>
+                        Visual and visual-inertial SLAM
+                    </li>
+
+                </ul>
+
+                <p>
+                    I completed my Erasmus Mundus master's degree in
+                    Marine and Maritime Intelligent Robotics at the
+                    Norwegian University of Science and Technology
+                    (NTNU), Norway, and Université de Toulon, France.
+                    My master's thesis focused on self-supervised,
+                    scale-consistent depth and ego-motion estimation
+                    for underwater robots.
+                </p>
+
+                <p class="opportunity">
+                    I am currently seeking PhD opportunities in
+                    robotics, computer vision, and machine learning.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT ME
+        ====================================== -->
+
+        <section class="about-section">
+
+            <h2>About Me</h2>
+
+            <div class="about-grid">
+
+
+                <!-- Professional Experience -->
+
+                <div class="about-column">
+
+                    <h3>Professional Experience</h3>
+
+                    <div class="entry">
+
+                        <h4>Lecturer</h4>
+
+                        <p>
+                            North South University, Dhaka, Bangladesh
+                        </p>
+
+                        <p class="date">
+                            January 2025 – Present
+                        </p>
+
+                    </div>
+
+                    <div class="entry">
+
+                        <h4>Product Research Engineer</h4>
+
+                        <p>
+                            The Data Island, Bangladesh
+                        </p>
+
+                        <p class="date">
+                            January 2026 – Present
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Education -->
+
+                <div class="about-column">
+
+                    <h3>Education</h3>
+
+                    <div class="entry">
+
+                        <h4>Erasmus Mundus MSc</h4>
+
+                        <p>
+                            Marine and Maritime Intelligent Robotics
+                        </p>
+
+                        <p>
+                            Norwegian University of Science and
+                            Technology (NTNU), Norway
+                        </p>
+
+                        <p>
+                            Université de Toulon, France
+                        </p>
+
+                        <p class="date">
+                            2022 – 2024
+                        </p>
+
+                    </div>
+
+                    <div class="entry">
+
+                        <h4>
+                            BSc in Electrical and Electronic Engineering
+                        </h4>
+
+                        <p>
+                            Islamic University of Technology (IUT),
+                            Bangladesh
+                        </p>
+
+                        <p class="date">
+                            2018 – 2022
+                        </p>
+
+                        <p class="achievement">
+                            <!-- CGPA: 3.96/4.00 |
+                            Class Rank: 2nd out of 180 -->
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+        &copy; 2026 Md Raqibur Rahman
+
+    </footer>
 
 </body>
+
 </html>
